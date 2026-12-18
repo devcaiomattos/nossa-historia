@@ -338,13 +338,16 @@
     askingPw = (async () => {
       const typed = root.prompt('Para alterar o site, digite a senha de edição.\n(Quem só quer ver não precisa de senha: é só cancelar.)');
       if (!typed) return false;
-      const res = await root.fetch('api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ senha: typed }) });
+      const res = await root.fetch(apiUrl('login'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ senha: typed }) });
       if (!res.ok) { root.alert('Senha incorreta.'); return false; }
       setPw(typed); canEdit = true;
       return true;
     })().finally(() => { askingPw = null; });
     return askingPw;
   }
+
+  /** Todas as chamadas vão para um único endereço (api/handler) com o caminho no parâmetro p. */
+  const apiUrl = (path) => 'api/handler?p=' + path;
 
   async function call(method, path, opts, retried) {
     const o = opts || {};
@@ -354,7 +357,7 @@
     let body = o.body;
     if (o.json !== undefined) { body = JSON.stringify(o.json); headers['Content-Type'] = 'application/json'; }
     let res;
-    try { res = await root.fetch('api/' + path, { method, headers, body, cache: 'no-store' }); }
+    try { res = await root.fetch(apiUrl(path), { method, headers, body, cache: 'no-store' }); }
     catch (e) { throw new Error('Não consegui falar com o servidor. Confira a internet e tente de novo.'); }
     if (res.status === 401 && method !== 'GET' && !retried && (await askPassword())) return call(method, path, o, true);
     if ((res.status === 404 || res.status === 204) && o.allow404) return null;
@@ -534,7 +537,7 @@
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 2500);
       const headers = getPw() ? { 'X-Senha': getPw() } : {};
-      const r = await root.fetch('api/ping', { signal: ctrl.signal, cache: 'no-store', headers });
+      const r = await root.fetch(apiUrl('ping'), { signal: ctrl.signal, cache: 'no-store', headers });
       clearTimeout(timer);
       const j = r.ok ? await r.json() : null;
       if (!j || j.app !== 'nossa-historia') return;
