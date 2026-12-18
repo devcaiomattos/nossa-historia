@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Espaço para a foto do casal">
+  <rect width="400" height="500" fill="#fdeef0"/>
+  <rect x="24" y="24" width="352" height="452" rx="10" fill="none" stroke="#e4a7b4" stroke-width="3" stroke-dasharray="10 10"/>
+  <g fill="none" stroke="#d4687f" stroke-width="5" stroke-linejoin="round">
+    <path transform="translate(112 130) scale(4.2)" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+  </g>
+  <g fill="#d4687f" opacity=".35">
+    <path transform="translate(262 92) scale(2) rotate(14 12 12)" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+  </g>
+  <text x="200" y="332" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="32" fill="#7b5560">Sua foto aqui</text>
+  <text x="200" y="374" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#8d6873">Toque para escolher</text>
+  <text x="200" y="400" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#8d6873">a foto de vocês</text>
+  <text x="200" y="448" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#b08c96">(imagem de exemplo)</text>
+</svg>
