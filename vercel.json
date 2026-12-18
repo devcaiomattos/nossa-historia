@@ -4,5 +4,5 @@
   "buildCommand": "",
   "installCommand": "npm install",
   "outputDirectory": "public",
-  "functions": { "api/[...path].js": { "maxDuration": 30 } }
+  "functions": { "api/handler.js": { "maxDuration": 30 } }
 }
